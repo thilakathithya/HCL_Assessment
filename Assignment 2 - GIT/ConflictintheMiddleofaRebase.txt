@@ -1,0 +1,7 @@
+git add pricing.c
+git rebase --continue
+
+git status
+git log --oneline --graph
+
+git rebase --abort
