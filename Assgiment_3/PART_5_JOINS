@@ -1,0 +1,64 @@
+INNER JOIN - employee name with department name
+SELECT e.employee_name, d.department_name
+FROM employees e
+INNER JOIN departments d
+ON e.department_id = d.department_id;
+
+
+SELECT c.customer_name, o.order_id
+FROM customers c
+LEFT JOIN orders o
+ON c.customer_id = o.customer_id;
+
+SELECT department, COUNT(*) AS employee_count
+FROM employees
+GROUP BY department;
+
+SELECT department, COUNT(*) AS employee_count
+FROM employees
+GROUP BY department
+HAVING COUNT(*) > 2;
+
+SELECT product_name,
+ROUND(SUM(amount), 2) AS total_sales
+FROM sales
+GROUP BY product_name;
+
+SELECT department,
+ROUND(AVG(salary), 2) AS average_salary
+FROM employees
+GROUP BY department
+HAVING AVG(salary) > 60000;
+
+SELECT e.employee_name, d.department_name
+FROM employees e
+RIGHT JOIN departments d
+ON e.department_id = d.department_id;
+
+SELECT c.customer_name,
+COUNT(o.order_id)                     AS order_count,
+ROUND(COALESCE(SUM(o.amount), 0), 2)  AS total_spending
+FROM customers c
+LEFT JOIN orders o
+ON c.customer_id = o.customer_id
+GROUP BY c.customer_id, c.customer_name;
+
+SELECT d.department_name,
+ROUND(SUM(s.amount), 2) AS total_sales
+FROM departments d
+INNER JOIN employees e
+ON d.department_id = e.department_id
+INNER JOIN sales s
+ON e.employee_id = s.employee_id
+GROUP BY d.department_id, d.department_name
+HAVING SUM(s.amount) > 50000;
+
+SELECT c.customer_id, c.customer_name, o.order_id, o.amount
+FROM customers c
+LEFT JOIN orders o
+ON c.customer_id = o.customer_id UNION
+
+SELECT c.customer_id, c.customer_name, o.order_id, o.amount
+FROM customers c
+RIGHT JOIN orders o
+ON c.customer_id = o.customer_id;

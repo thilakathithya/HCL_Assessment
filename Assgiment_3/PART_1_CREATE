@@ -1,0 +1,14 @@
+CREATE TABLE course(course_id INT PRIMARY KEY,course_name varchar(100),duration_months int , course_fees decimal(10,2));
+create TABLE patients(patient_id int ,patient_name varchar(100),age int,gender varchar(50), city varchar(100));
+CREATE TABLE employee(employee_id int primary KEY,employee_name varchar(50),city varchar(100), salary decimal(10,2));
+CREATE TABLE products (product_id int PRIMARY KEY,product_name varchar(100) NOT NULL,category varchar(100),price decimal(10,2));
+CREATE table library(member_id int PRIMARY KEY,member_name varchar(100) not null, email varchar(100) not NULL UNIQUE, phone varchar(15));
+CREATE TABLE bank_accounts(account_id int primary KEY,customer_name varchar(100) NOT NULL, account_number varchar(100) not null UNIQUE,balance decimal(10,2),status varchar(20) DEFAULT "ACTIVE");
+CREATE TABLE  attendance(attendance_id int primary key , employee_id int not NULL, attendance_percentage DECIMAL(10,2) CHECK(attendance_percentage BETWEEN 0 AND 100) ,attendance_status default "present");
+CREATE TABLE customers (customer_id   INT PRIMARY KEY, customer_name VARCHAR(100) NOT NULL, email   VARCHAR(150) NOT NULL UNIQUE);
+CREATE TABLE orders (order_id     INT PRIMARY KEY,customer_id  INT NOT NULL,order_amount DECIMAL(10,2),order_status VARCHAR(20) DEFAULT 'Pending',FOREIGN KEY (customer_id) REFERENCES customers(customer_id),CHECK (order_amount >= 0));
+CREATE TABLE departments (department_id   INT PRIMARY KEY,department_name VARCHAR(100) NOT NULL UNIQUE,location  VARCHAR(100));
+CREATE TABLE employees (employee_id       INT PRIMARY KEY,employee_name  VARCHAR(100) NOT NULL,email  VARCHAR(150) NOT NULL UNIQUE,department_id INT NOT NULL,salary DECIMAL(10,2),employment_status VARCHAR(20) DEFAULT 'Active',FOREIGN KEY (department_id) REFERENCES departments(department_id),CHECK (salary >= 0));
+CREATE TABLE students (student_id   INT PRIMARY KEY,student_name VARCHAR(100) NOT NULL,email  VARCHAR(150) NOT NULL UNIQUE,age  INT,CHECK (age >= 17));
+CREATE TABLE courses (course_id       INT PRIMARY KEY,course_name     VARCHAR(100) NOT NULL UNIQUE,duration_months INT,CHECK (duration_months > 0));
+CREATE TABLE enrollments (enrollment_id     INT PRIMARY KEY,student_id        INT NOT NULL,course_id         INT NOT NULL,enrollment_status VARCHAR(20) DEFAULT 'Active',FOREIGN KEY (student_id) REFERENCES students(student_id),FOREIGN KEY (course_id)  REFERENCES courses(course_id),UNIQUE (student_id, course_id));
